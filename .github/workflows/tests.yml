@@ -1,4 +1,4 @@
-name: checks
+name: tests
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  syntax:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,3 +15,5 @@ jobs:
           node-version: 20
       - name: Check every script parses
         run: for f in js/*.js; do node --check "$f"; done
+      - name: Run tests
+        run: node --test tests/app.test.js
